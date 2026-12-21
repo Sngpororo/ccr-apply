@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 고등1,2부 방송반(Christ Culture Report) 지원서</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Inter Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0F1B45',
+              900: '#152459',
+              800: '#1B2D6B',
+              700: '#243A82',
+            },
+            glacier: {
+              DEFAULT: '#69A5E3',
+              light: '#8ABBF0',
+              dark: '#4B89CC',
+            },
+            lemon: {
+              DEFAULT: '#F4E846',
+              hover: '#FFF566',
+              dark: '#D9CD2E',
+            },
+            broadcast: {
+              blue: '#69A5E3',
+              cyan: '#69A5E3',
+              live: '#F4E846',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F7FB;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(105, 165, 227, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(244, 232, 70, 0.12) 0px, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F4F7FB; }
+    ::-webkit-scrollbar-thumb { background: #C2D4E8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #69A5E3; }
+
+    /* 선택 카드 스타일 */
+    .option-card input:checked + div {
+      background: #FFFCE0;
+      border-color: #0F1B45;
+      box-shadow: 0 0 0 2px #F4E846, 0 4px 12px rgba(15, 27, 69, 0.08);
+    }
+    .option-card input:checked + div .option-dot {
+      border-color: #0F1B45;
+      background-color: #F4E846;
+    }
+    .option-card input:checked + div .option-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0F1B45;
+    }
+    .option-card input:checked + div .option-text {
+      color: #0F1B45;
+      font-weight: 700;
+    }
+
+    /* 서명 패드 */
+    .signature-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background-color: #F8FAFD;
+      background-image:
+        linear-gradient(to right, rgba(105, 165, 227, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(105, 165, 227, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* 드래그 앤 드롭 활성화 */
+    .drop-active {
+      border-color: #0F1B45 !important;
+      background: #FFFCE0 !important;
+    }
+
+    /* LIVE 뱃지 애니메이션 */
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.92); }
+    }
+    .live-dot {
+      animation: pulse-live 1.8s infinite ease-in-out;
+    }
+
+    /* 인쇄 / PDF 미리보기 최적화 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0F1B45 !important;
+        padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+      .print-section {
+        background: #ffffff !important;
+        color: #0F1B45 !important;
+        border: 1px solid #69A5E3 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-section input,
+      .print-section textarea,
+      .print-section select {
+        background: #ffffff !important;
+        color: #0F1B45 !important;
+        border-color: #69A5E3 !important;
+      }
+      .print-section h2,
+      .print-section label {
+        color: #0F1B45 !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-navy-950 antialiased min-h-screen pb-16">
+
+  <!-- 상단 유틸리티 바 -->
+  <nav class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D6E4F0] shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-lemon border border-navy-950/15 text-navy-950 text-[11px] font-extrabold tracking-wider shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-navy-950 live-dot"></span>
+          ON AIR
+        </span>
+        <span class="text-xs sm:text-sm font-bold truncate text-navy-950">Christ Culture Report · 2027</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F4F7FB] hover:bg-[#E6EEF8] border border-[#D6E4F0] text-xs font-semibold text-navy-950 transition"
+        >
+          <span>🖨️</span> PDF / 인쇄
+        </button>
+        <button
+          type="button"
+          id="openQrBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-lemon hover:bg-lemon-hover text-navy-950 text-xs font-extrabold border border-navy-950/15 shadow-sm transition"
+        >
+          <span>📱</span> QR코드 생성
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- 헤더 배너 -->
+    <header class="print-section relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 border border-glacier/50 shadow-lg mb-6">
+      <div class="h-2 w-full bg-gradient-to-r from-glacier via-lemon to-glacier"></div>
+      <!-- 뷰파인더 장식 -->
+      <div class="pointer-events-none hidden sm:block absolute top-6 right-6 w-7 h-7 border-t-2 border-r-2 border-lemon/80 rounded-tr"></div>
+      <div class="pointer-events-none hidden sm:block absolute bottom-6 right-6 w-7 h-7 border-b-2 border-r-2 border-glacier/80 rounded-br"></div>
+
+      <div class="p-6 sm:p-9">
+        <div class="flex flex-wrap items-center gap-2 mb-3.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-lemon text-navy-950 text-xs font-extrabold">
+            2027학년도 신입 부원 모집
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-glacier/25 border border-glacier/60 text-white text-xs font-semibold">
+            자동 접수 수신처: jsw2847@naver.com
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug mb-2.5">
+          2027년 고등1,2부 방송반<span class="text-lemon">(Christ Culture Report)</span> 지원서
+        </h1>
+        <p class="text-slate-100/90 text-sm sm:text-base leading-relaxed max-w-2xl">
+          2027년 고등1,2부 예배와 문화를 기록하고 송출하는 방송반(Christ Culture Report)의 신규 부원을 모집합니다. 아래 항목을 정성껏 작성하여 제출해 주세요.
+        </p>
+
+        <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+          <span><span class="text-lemon font-bold">*</span> 표시는 필수 입력 항목입니다.</span>
+          <span>사진 자동 리사이징 · 모바일·PC 최적화 · QR 공유 지원</span>
+        </div>
+      </div>
+    </header>
+
+    <form id="applicationForm" novalidate class="space-y-6">
+
+      <!-- 01. 기본 인적 사항 -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3 pb-4 mb-6 border-b border-[#E5EDF5]">
+          <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-glacier/15 border border-glacier/40 text-navy-950 font-extrabold text-sm">01</div>
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-950">기본 인적 사항</h2>
+            <p class="text-xs text-slate-500">지원자 기본 정보 및 증명사진(3:4 권장)을 첨부해 주세요.</p>
+          </div>
+        </div>
+
+        <!-- 상단 2단 그리드: 좌측(4행 입력, 8/12) / 우측(사진첨부, 4/12) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+          <div class="md:col-span-8 flex flex-col justify-between gap-4">
+            <!-- Row 1: 이름 / 성별 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div data-field="name" class="sm:col-span-7">
+                <label for="name" class="block text-sm font-bold text-navy-950 mb-1.5">
+                  이름 <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="예) 김민수"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+                />
+                <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">이름을 입력해 주세요.</p>
+              </div>
+
+              <div data-field="gender" class="sm:col-span-5">
+                <label class="block text-sm font-bold text-navy-950 mb-1.5">
+                  성별 <span class="text-rose-500">*</span>
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="option-card cursor-pointer">
+                    <input type="radio" name="gender" value="남" class="sr-only" />
+                    <div class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                      <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                      <span class="option-text text-sm text-navy-950">남</span>
+                    </div>
+                  </label>
+                  <label class="option-card cursor-pointer">
+                    <input type="radio" name="gender" value="여" class="sr-only" />
+                    <div class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                      <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                      <span class="option-text text-sm text-navy-950">여</span>
+                    </div>
+                  </label>
+                </div>
+                <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">성별을 선택해 주세요.</p>
+              </div>
+            </div>
+
+            <!-- Row 2: 연락처 -->
+            <div data-field="phone">
+              <label for="phone" class="block text-sm font-bold text-navy-950 mb-1.5">
+                연락처 <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="010-0000-0000"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+              />
+              <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">연락처를 입력해 주세요.</p>
+            </div>
+
+            <!-- Row 3: 학교 -->
+            <div data-field="school">
+              <label for="school" class="block text-sm font-bold text-navy-950 mb-1.5">
+                학교 <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="school"
+                name="school"
+                placeholder="예) ○○중학교 3학년 / ○○고등학교 1학년"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+              />
+              <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">학교(및 학년)를 입력해 주세요.</p>
+            </div>
+
+            <!-- Row 4: 현재소속(중등부) -->
+            <div data-field="department">
+              <label for="department" class="block text-sm font-bold text-navy-950 mb-1.5">
+                현재소속(중등부) <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="department"
+                name="department"
+                placeholder="예) 중등부 / 중3 ○○반 (또는 타부서·타교회)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+              />
+              <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">현재소속(중등부)을 입력해 주세요.</p>
+            </div>
+          </div>
+
+          <!-- 우측 사진첨부 (4/12, 3:4 증명사진 비율 박스) -->
+          <div data-field="photo" class="md:col-span-4 flex flex-col">
+            <label class="block text-sm font-bold text-navy-950 mb-1.5">
+              사진첨부 <span class="text-rose-500">*</span>
+            </label>
+            <div
+              id="photoDropZone"
+              class="flex-1 min-h-[250px] md:min-h-0 rounded-2xl border-2 border-dashed border-glacier/70 bg-[#F4F8FC] hover:border-navy-950 hover:bg-[#FFFCE0]/60 transition flex flex-col items-center justify-center p-4 text-center cursor-pointer relative overflow-hidden"
+            >
+              <input type="file" id="photoInput" accept="image/*" class="hidden" />
+
+              <!-- 업로드 전 -->
+              <div id="photoPlaceholder" class="flex flex-col items-center gap-2.5">
+                <div class="w-12 h-12 rounded-full bg-white border border-glacier/50 text-glacier-dark shadow-sm flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <p class="text-xs font-bold text-navy-950">증명사진 첨부 (3:4 권장)</p>
+                <p class="text-[11px] text-slate-500 leading-relaxed">클릭 또는 드래그 업로드<br />자동 압축·리사이징(최대 10MB)</p>
+              </div>
+
+              <!-- 업로드 후 미리보기 -->
+              <div id="photoPreviewWrap" class="hidden w-full h-full flex-col items-center justify-center gap-2">
+                <img id="photoPreviewImg" src="" alt="첨부 사진 미리보기" class="max-h-56 w-auto rounded-xl object-cover border border-glacier/60 shadow-md aspect-[3/4]" />
+                <div id="photoMeta" class="text-[11px] text-navy-950 font-semibold"></div>
+                <div class="no-print flex items-center gap-2 mt-1">
+                  <button type="button" id="changePhotoBtn" class="px-2.5 py-1 rounded-lg bg-glacier hover:bg-glacier-dark text-white text-[11px] font-bold transition">변경</button>
+                  <button type="button" id="removePhotoBtn" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-semibold transition">삭제</button>
+                </div>
+              </div>
+            </div>
+            <p id="photoError" class="error-msg hidden mt-1.5 text-xs text-rose-600 font-semibold">본인 확인이 가능한 사진을 첨부해 주세요.</p>
+          </div>
+        </div>
+
+        <!-- 하단 전체 너비: 주소 -->
+        <div data-field="address" class="mt-5 pt-5 border-t border-[#E5EDF5]">
+          <label for="address" class="block text-sm font-bold text-navy-950 mb-1.5">
+            주소 <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="address"
+            name="address"
+            placeholder="도로명 또는 지번 주소를 입력해 주세요"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+          />
+          <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">주소를 입력해 주세요.</p>
+        </div>
+
+        <!-- 하단: 신앙경력 / 교회봉사경험 -->
+        <div class="mt-5 pt-5 border-t border-[#E5EDF5] grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div data-field="faithCareer">
+            <label for="faithCareer" class="block text-sm font-bold text-navy-950 mb-1.5">
+              신앙경력
+            </label>
+            <input
+              type="text"
+              id="faithCareer"
+              name="faithCareer"
+              placeholder="예) 모태신앙 / 3년 / 처음 시작"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+            />
+          </div>
+          <div data-field="churchService">
+            <label for="churchService" class="block text-sm font-bold text-navy-950 mb-1.5">
+              교회봉사경험
+            </label>
+            <input
+              type="text"
+              id="churchService"
+              name="churchService"
+              placeholder="예) 찬양팀, 안내, 방송실, 주일학교 봉사 등"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. 가족 및 신앙 정보 (단일 동적 리스트) -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E5EDF5]">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-glacier/15 border border-glacier/40 text-navy-950 font-extrabold text-sm">02</div>
+            <div>
+              <h2 class="text-lg font-extrabold text-navy-950">가족 및 신앙 정보</h2>
+              <p class="text-xs text-slate-500">가족 구성원을 한 줄씩 입력하고 필요한 경우 추가해 주세요.</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="addFamilyRowBtn"
+            class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-glacier hover:bg-glacier-dark text-white text-xs font-bold shadow-sm transition"
+          >
+            <span>+</span> 추가하기
+          </button>
+        </div>
+
+        <!-- 데스크톱 컬럼 헤더 -->
+        <div class="hidden sm:grid sm:grid-cols-12 gap-2.5 px-1 pb-2 text-xs font-bold text-navy-950/75">
+          <div class="sm:col-span-2">가족관계</div>
+          <div class="sm:col-span-2">성함</div>
+          <div class="sm:col-span-4">연락처</div>
+          <div class="sm:col-span-3">신앙여부</div>
+          <div class="sm:col-span-1 text-center no-print">삭제</div>
+        </div>
+
+        <!-- 동적 가족 행 컨테이너 -->
+        <div data-field="familyRows">
+          <div id="familyRowsContainer" class="space-y-3"></div>
+          <p class="error-msg hidden mt-2 text-xs text-rose-600 font-semibold">최소 1명의 가족 정보(가족관계/성함/연락처)를 입력해 주세요.</p>
+        </div>
+      </section>
+
+      <!-- 03. 지원동기 및 다짐 -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3 pb-4 mb-6 border-b border-[#E5EDF5]">
+          <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-glacier/15 border border-glacier/40 text-navy-950 font-extrabold text-sm">03</div>
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-950">지원동기 및 다짐</h2>
+            <p class="text-xs text-slate-500">지원자의 생각과 신앙, 앞으로의 비전을 들려주세요.</p>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div data-field="motivation">
+            <label for="motivation" class="block text-sm font-bold text-navy-950 mb-1.5">
+              지원동기 및 다짐 <span class="text-rose-500">*</span>
+            </label>
+            <textarea
+              id="motivation"
+              name="motivation"
+              rows="3"
+              placeholder="방송반에 지원하게 된 동기와 활동에 임하는 다짐을 작성해 주세요."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition resize-y"
+            ></textarea>
+            <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">지원동기 및 다짐을 입력해 주세요.</p>
+          </div>
+
+          <div data-field="selfIntro">
+            <label for="selfIntro" class="block text-sm font-bold text-navy-950 mb-1.5">
+              자기소개 <span class="text-rose-500">*</span>
+            </label>
+            <textarea
+              id="selfIntro"
+              name="selfIntro"
+              rows="3"
+              placeholder="성격, 장점, 취미 등 자신을 자유롭게 소개해 주세요."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition resize-y"
+            ></textarea>
+            <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">자기소개를 입력해 주세요.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="faithLife" class="block text-sm font-bold text-navy-950 mb-1.5">신앙생활</label>
+              <textarea
+                id="faithLife"
+                name="faithLife"
+                rows="3"
+                placeholder="평소 신앙생활이나 기억에 남는 말씀/간증이 있다면 적어 주세요."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition resize-y"
+              ></textarea>
+            </div>
+            <div>
+              <label for="vision" class="block text-sm font-bold text-navy-950 mb-1.5">비전(꿈)</label>
+              <textarea
+                id="vision"
+                name="vision"
+                rows="3"
+                placeholder="앞으로의 진로, 꿈, 하나님 안에서 품고 있는 비전을 적어 주세요."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition resize-y"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. 지원분야 및 역량 -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3 pb-4 mb-6 border-b border-[#E5EDF5]">
+          <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-glacier/15 border border-glacier/40 text-navy-950 font-extrabold text-sm">04</div>
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-950">지원분야 및 역량</h2>
+            <p class="text-xs text-slate-500">관심 분야 1·2순위와 다룰 수 있는 장비나 프로그램을 선택해 주세요.</p>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div data-field="firstChoice">
+            <label class="block text-sm font-bold text-navy-950 mb-2.5">
+              주요 관심 분야 (1순위) <span class="text-rose-500">*</span>
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="firstChoice" value="카메라" class="sr-only" />
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">카메라</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="firstChoice" value="방송시스템" class="sr-only" />
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">방송시스템</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="firstChoice" value="자막" class="sr-only" />
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">자막</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="firstChoice" value="사진" class="sr-only" />
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">사진</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="firstChoice" value="조명" class="sr-only" />
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">조명</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="firstChoice" value="편집" class="sr-only" />
+                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">편집</span>
+                </div>
+              </label>
+            </div>
+            <p class="error-msg hidden mt-1 text-xs text-rose-600 font-semibold">1순위 관심 분야를 선택해 주세요.</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-navy-950 mb-2.5">
+              주요 관심 분야 (2순위) <span class="text-xs font-normal text-slate-500 ml-1">(선택)</span>
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="secondChoice" value="카메라" class="sr-only" />
+                <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">카메라</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="secondChoice" value="방송시스템" class="sr-only" />
+                <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">방송시스템</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="secondChoice" value="자막" class="sr-only" />
+                <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">자막</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="secondChoice" value="사진" class="sr-only" />
+                <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">사진</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="secondChoice" value="조명" class="sr-only" />
+                <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">조명</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer">
+                <input type="radio" name="secondChoice" value="편집" class="sr-only" />
+                <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-navy-950">편집</span>
+                </div>
+              </label>
+              <label class="option-card cursor-pointer col-span-2">
+                <input type="radio" name="secondChoice" value="없음" class="sr-only" checked />
+                <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                  <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                  <span class="option-text text-sm text-slate-600">없음</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="skills" class="block text-sm font-bold text-navy-950 mb-1.5">
+              관련 활동 경험 또는 다룰 수 있는 장비·프로그램
+            </label>
+            <textarea
+              id="skills"
+              name="skills"
+              rows="3"
+              placeholder="예) 학교 방송반 활동, 프리미어 프로 / 캡컷 / 파이널컷 / 파워포인트 / 카메라 촬영 경험 등"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition resize-y"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. 정기 예배 및 모임 참여 가능 여부 -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-[#E5EDF5]">
+          <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-glacier/15 border border-glacier/40 text-navy-950 font-extrabold text-sm">05</div>
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-950">정기 예배 및 모임 참여 가능 여부</h2>
+          </div>
+        </div>
+
+        <div data-field="availability">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="option-card cursor-pointer">
+            <input type="radio" name="availability" value="매주 참여 가능" class="sr-only" />
+            <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+              <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+              <span class="option-text text-sm text-navy-950">매주 참여 가능</span>
+            </div>
+          </label>
+          <label class="option-card cursor-pointer">
+            <input type="radio" name="availability" value="월 2~3회 참여 가능" class="sr-only" />
+            <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+              <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+              <span class="option-text text-sm text-navy-950">월 2~3회 참여 가능</span>
+            </div>
+          </label>
+          <label class="option-card cursor-pointer">
+            <input type="radio" name="availability" value="시험 기간 등 일정 조율 필요" class="sr-only" />
+            <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+              <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+              <span class="option-text text-sm text-navy-950">시험 기간 등 일정 조율 필요</span>
+            </div>
+          </label>
+        </div>
+        <p class="error-msg hidden mt-2 text-xs text-rose-600 font-semibold">참여 가능 여부를 선택해 주세요.</p>
+        </div>
+
+        <!-- 주일 학원일정 유무 -->
+        <div data-field="sundayAcademy" class="mt-6 pt-5 border-t border-[#E5EDF5]">
+          <label class="block text-sm font-bold text-navy-950 mb-2.5">
+            주일 학원일정 유무 <span class="text-rose-500">*</span>
+          </label>
+          <div class="grid grid-cols-2 sm:w-80 gap-3">
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="sundayAcademy" value="없음" class="sr-only" checked />
+              <div class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                <span class="option-text text-sm text-navy-950">없음</span>
+              </div>
+            </label>
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="sundayAcademy" value="있음" class="sr-only" />
+              <div class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] hover:border-glacier transition">
+                <span class="option-dot w-3.5 h-3.5 rounded-full border-2 border-glacier flex items-center justify-center shrink-0"></span>
+                <span class="option-text text-sm text-navy-950">있음</span>
+              </div>
+            </label>
+          </div>
+          <div id="sundayAcademyDetailWrap" class="hidden mt-3">
+            <input
+              type="text"
+              id="sundayAcademyDetail"
+              name="sundayAcademyDetail"
+              placeholder="주일 학원 시간대 및 과목 등을 입력해 주세요"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. 학생처 헌신 약속 -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-[#E5EDF5]">
+          <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-glacier/15 border border-glacier/40 text-navy-950 font-extrabold text-sm">06</div>
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-950">학생처 헌신 약속</h2>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#F4F8FC] border border-[#D6E4F0] p-5 space-y-2.5 text-sm text-navy-950 leading-relaxed mb-4">
+          <p>1. 나는 예배자로서 하나님께 신령과 진정으로 예배드리겠습니다.</p>
+          <p>2. 나는 봉사자로서 항상 모범을 보이고 예수님의 발자취를 따라가도록 노력하겠습니다.</p>
+          <p>3. 나는 학생처로서 내 부서의 약속과 일정을 잘 따르겠습니다.</p>
+          <p>4. 나는 학생처로서 목사님/전도사님, 선생님과 동기/선후배들을 존중하고 이해하겠습니다.</p>
+        </div>
+
+        <div data-field="pledgeConsent">
+          <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#FFFCE0]/50 border border-glacier/50 hover:border-navy-950 cursor-pointer transition">
+            <input
+              type="checkbox"
+              id="pledgeConsent"
+              name="pledgeConsent"
+              class="w-4 h-4 rounded accent-[#0F1B45] cursor-pointer shrink-0"
+            />
+            <span class="text-sm font-bold text-navy-950">위 4가지 헌신 약속을 지키겠습니다. (온라인 동의)</span>
+          </label>
+          <p class="error-msg hidden mt-1.5 text-xs text-rose-600 font-semibold">학생처 헌신 약속에 동의해 주세요.</p>
+        </div>
+      </section>
+
+      <!-- 07. 개인정보 수집·이용 동의 -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-[#E5EDF5]">
+          <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-glacier/15 border border-glacier/40 text-navy-950 font-extrabold text-sm">07</div>
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-950">개인정보 수집·이용 동의</h2>
+            <p class="text-xs text-slate-500">방송반 선발과 활동 안내를 위해 아래와 같이 개인정보를 수집·이용합니다.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#F4F8FC] border border-[#D6E4F0] p-5 text-sm text-navy-950 leading-relaxed mb-4 overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <tbody class="divide-y divide-[#D6E4F0]">
+              <tr><th class="py-2 pr-3 font-bold whitespace-nowrap align-top">수집 항목</th><td class="py-2">이름, 성별, 연락처, 학교·학년, 소속, 주소, 사진, 신앙경력, 봉사경험, 가족 성함·관계·연락처, 지원 내용, 본인·보호자 서명</td></tr>
+              <tr><th class="py-2 pr-3 font-bold whitespace-nowrap align-top">이용 목적</th><td class="py-2">방송반 부원 선발, 합격·일정 연락, 활동 중 비상 연락</td></tr>
+              <tr><th class="py-2 pr-3 font-bold whitespace-nowrap align-top">보유 기간</th><td class="py-2"><strong>2027년 12월 31일까지</strong> 보관 후 파기 (불합격자는 선발 종료 즉시 파기)</td></tr>
+              <tr><th class="py-2 pr-3 font-bold whitespace-nowrap align-top">거부 권리</th><td class="py-2">동의를 거부할 수 있으나, 거부 시 지원서 접수가 어렵습니다.</td></tr>
+            </tbody>
+          </table>
+          <p class="mt-3 text-xs text-slate-600">※ 본인과 가족의 <strong>신앙 여부</strong>는 「개인정보 보호법」상 민감정보로, 아래에서 따로 동의를 받습니다.</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div data-field="privacyConsent">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#FFFCE0]/50 border border-glacier/50 hover:border-navy-950 cursor-pointer transition">
+              <input type="checkbox" id="privacyConsent" name="privacyConsent" class="w-4 h-4 rounded accent-[#0F1B45] cursor-pointer shrink-0" />
+              <span class="text-sm font-bold text-navy-950">[필수] 개인정보 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="error-msg hidden mt-1.5 text-xs text-rose-600 font-semibold">개인정보 수집·이용에 동의해 주세요.</p>
+          </div>
+          <div data-field="sensitiveConsent">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-[#FFFCE0]/50 border border-glacier/50 hover:border-navy-950 cursor-pointer transition">
+              <input type="checkbox" id="sensitiveConsent" name="sensitiveConsent" class="w-4 h-4 rounded accent-[#0F1B45] cursor-pointer shrink-0" />
+              <span class="text-sm font-bold text-navy-950">[필수] 민감정보(본인·가족 신앙 여부) 처리에 동의합니다.</span>
+            </label>
+            <p class="error-msg hidden mt-1.5 text-xs text-rose-600 font-semibold">민감정보 처리에 동의해 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. 본인 서명 / 보호자 동의 -->
+      <section class="print-section rounded-2xl bg-white border border-[#D6E4F0] shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3 pb-4 mb-6 border-b border-[#E5EDF5]">
+          <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-lemon text-navy-950 font-extrabold text-sm border border-navy-950/15">08</div>
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-950">본인 서명 / 보호자 동의</h2>
+            <p class="text-xs text-slate-500">본인과 보호자 모두 성함을 적고 서명란에 직접 서명해 주세요. 서명이 없으면 접수되지 않습니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 본인 서명 -->
+          <div data-field="applicantSignature" class="rounded-xl bg-[#F8FAFD] border border-[#D6E4F0] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-navy-950">본인 서명 <span class="text-rose-500">*</span></label>
+              <button type="button" id="clearApplicantSig" class="no-print px-2.5 py-1 rounded-lg bg-white hover:bg-[#E6EEF8] border border-[#C8D9EA] text-xs font-semibold text-navy-950 transition">지우기</button>
+            </div>
+            <input
+              type="text"
+              name="applicantSignName"
+              placeholder="본인 성함 입력"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:border-glacier focus:ring-2 focus:ring-glacier/25"
+            />
+            <div class="rounded-xl overflow-hidden border border-glacier/50">
+              <canvas id="applicantSigCanvas" width="420" height="140" class="signature-canvas w-full h-32 block"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-500">마우스 또는 손가락으로 서명해 주세요.</p>
+            <p class="error-msg hidden text-xs text-rose-600 font-semibold">본인 성함을 입력하고 서명란에 서명해 주세요.</p>
+          </div>
+
+          <!-- 보호자 동의 -->
+          <div data-field="guardianConsent" class="rounded-xl bg-[#F8FAFD] border border-[#D6E4F0] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-navy-950">보호자 동의 <span class="text-rose-500">*</span></label>
+              <button type="button" id="clearGuardianSig" class="no-print px-2.5 py-1 rounded-lg bg-white hover:bg-[#E6EEF8] border border-[#C8D9EA] text-xs font-semibold text-navy-950 transition">지우기</button>
+            </div>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" id="guardianAgree" name="guardianAgree" class="w-4 h-4 rounded accent-[#0F1B45] shrink-0" />
+              <span class="text-xs sm:text-sm text-navy-950 font-semibold">지원자의 방송반 지원 및 활동에 동의합니다.</span>
+            </label>
+            <input
+              type="text"
+              name="guardianSignName"
+              placeholder="보호자 성함 입력"
+              class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:border-glacier focus:ring-2 focus:ring-glacier/25"
+            />
+            <div class="rounded-xl overflow-hidden border border-glacier/50">
+              <canvas id="guardianSigCanvas" width="420" height="110" class="signature-canvas w-full h-24 block"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-500">보호자께서 직접 서명해 주세요.</p>
+            <p class="error-msg hidden text-xs text-rose-600 font-semibold">보호자 동의 체크, 성함 입력, 서명을 모두 해 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 하단 액션 버튼 -->
+      <div class="no-print flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-2">
+        <button
+          type="button"
+          id="resetBtn"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-[#E6EEF8] border border-[#C8D9EA] text-navy-950 font-bold text-sm transition shadow-sm"
+        >
+          초기화
+        </button>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+          <button
+            type="button"
+            id="openQrInlineBtn"
+            class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white hover:bg-[#FFFCE0] border border-glacier text-navy-950 font-bold text-sm transition shadow-sm"
+          >
+            📱 QR코드 생성
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-glacier hover:bg-glacier-dark text-white font-bold text-sm transition shadow-sm"
+          >
+            PDF / 인쇄 미리보기
+          </button>
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-10 py-3.5 rounded-xl bg-lemon hover:bg-lemon-hover text-navy-950 font-extrabold text-sm sm:text-base shadow-md border border-navy-950/15 transition"
+          >
+            지원서 제출
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <footer class="mt-10 text-center text-xs text-slate-500 space-y-1">
+      <p>© 2027 고등1,2부 방송반 (Christ Culture Report). All rights reserved.</p>
+      <p class="no-print">접수 자동 메일 수신처: <strong class="text-navy-950">jsw2847@naver.com</strong></p>
+    </footer>
+  </main>
+
+  <!-- 모달 1: QR코드 공유 -->
+  <div id="qrModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-[#D6E4F0] shadow-2xl overflow-hidden">
+      <div class="bg-navy-950 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-white text-base">📱 지원서 QR코드 생성</h3>
+          <p class="text-xs text-slate-200 mt-0.5">스마트폰 카메라로 스캔해 바로 작성할 수 있습니다.</p>
+        </div>
+        <button type="button" id="closeQrBtn" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-center">
+        <!-- 미리보기(임시) 주소 경고 안내 -->
+        <div id="qrSandboxWarning" class="hidden text-left rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-900 leading-relaxed">
+          <strong class="block font-extrabold mb-1">⚠️ 임시 미리보기 주소 감지</strong>
+          현재 미리보기(임시) 주소는 스마트폰 카메라로 열 수 없습니다. Netlify·GitHub Pages 등에 배포한 실제 <code class="px-1 py-0.5 rounded bg-amber-100 font-bold">https://...</code> 주소를 아래에 입력해 QR코드를 생성하세요.
+        </div>
+
+        <div class="text-left">
+          <label for="qrUrlInput" class="block text-xs font-bold text-navy-950 mb-1.5">실제 배포 URL 입력란 (<span class="text-glacier-dark">https://...</span>)</label>
+          <div class="flex gap-2">
+            <input
+              type="url"
+              id="qrUrlInput"
+              placeholder="https://example.netlify.app"
+              class="flex-1 px-3 py-2.5 rounded-lg bg-[#F8FAFD] border border-[#C8D9EA] text-xs text-navy-950 focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25"
+            />
+            <button type="button" id="updateQrBtn" class="px-4 py-2.5 rounded-lg bg-lemon hover:bg-lemon-hover text-navy-950 text-xs font-extrabold border border-navy-950/15 shrink-0 transition">QR코드 생성</button>
+          </div>
+          <p id="qrUrlError" class="hidden mt-1.5 text-[11px] font-semibold text-rose-600"></p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-5 rounded-2xl bg-[#F4F8FC] border border-[#D6E4F0]">
+          <div id="qrCanvasWrap" class="flex items-center justify-center min-h-[210px] min-w-[210px] bg-white rounded-xl p-3 border border-[#D6E4F0] shadow-sm">
+            <p class="text-xs text-slate-400">URL을 입력하고 QR코드 생성을 눌러주세요.</p>
+          </div>
+          <p class="text-xs text-navy-950 mt-3 font-extrabold">2027년 고등1,2부 방송반(Christ Culture Report)</p>
+          <p id="qrActiveUrlText" class="text-[11px] text-slate-500 mt-1 break-all max-w-full"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="downloadQrBtn" class="px-4 py-2.5 rounded-xl bg-lemon hover:bg-lemon-hover text-navy-950 text-xs font-extrabold border border-navy-950/15 transition">QR 이미지 다운로드</button>
+          <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-glacier hover:bg-glacier-dark text-white text-xs font-bold transition">인쇄하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 2: 제출 요약 및 자동 메일 연동 -->
+  <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-[#D6E4F0] shadow-2xl">
+      <div class="sticky top-0 bg-navy-950 px-6 py-4 flex items-center justify-between z-10">
+        <div>
+          <span id="resultBadge" class="inline-block px-2 py-0.5 rounded bg-lemon text-navy-950 text-[11px] font-extrabold mb-1">접수 완료</span>
+          <h3 class="font-bold text-lg text-white">접수 내용 요약</h3>
+        </div>
+        <button type="button" id="closeResultIcon" class="no-print p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">✕</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div id="resultOk" class="rounded-xl bg-emerald-50 border border-emerald-300 p-4 text-xs sm:text-sm text-emerald-900 space-y-1">
+          <p class="font-bold">✅ 지원서가 정상 접수되었습니다.</p>
+          <p class="text-xs leading-relaxed">접수번호 <strong id="receiptId"></strong> · 담당자에게 사진과 서명이 함께 전달되었습니다. 이 화면을 캡처해 두면 좋습니다.</p>
+        </div>
+        <div id="resultFail" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 text-xs sm:text-sm text-amber-900 space-y-1">
+          <p class="font-bold">⚠️ 자동 접수에 실패했습니다. 아래 방법 중 하나로 꼭 보내 주세요.</p>
+          <p class="text-xs leading-relaxed">
+            ① <strong>PDF로 저장</strong>을 눌러 서명이 담긴 지원서를 PDF로 저장한 뒤 <strong>jsw2847@naver.com</strong>으로 보내 주세요(가장 확실).<br />
+            ② 또는 <strong>메일 앱으로 전송하기</strong>를 누르고 증명사진을 직접 첨부해 보내 주세요. 이 경우 서명은 PDF로 함께 보내야 인정됩니다.
+          </p>
+          <p id="resultFailReason" class="text-[11px] text-amber-700"></p>
+        </div>
+
+        <div id="summaryContent" class="space-y-4 text-sm"></div>
+
+        <div class="no-print pt-4 border-t border-[#E5EDF5] flex flex-wrap gap-2.5 justify-end">
+          <button type="button" id="savePdfBtn" class="hidden px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm transition">
+            PDF로 저장
+          </button>
+          <button type="button" id="copyMailBodyBtn" class="hidden px-4 py-2.5 rounded-xl bg-[#F4F7FB] hover:bg-[#E6EEF8] border border-[#C8D9EA] text-navy-950 font-bold text-xs sm:text-sm transition">
+            메일 본문 복사하기
+          </button>
+          <a id="mailtoLink" href="#" class="hidden px-4 py-2.5 rounded-xl bg-glacier hover:bg-glacier-dark text-white font-bold text-xs sm:text-sm transition inline-flex items-center">
+            메일 앱으로 전송하기 (jsw2847@naver.com)
+          </a>
+          <button type="button" id="closeResultBtn" class="px-5 py-2.5 rounded-xl bg-lemon hover:bg-lemon-hover text-navy-950 font-extrabold text-xs sm:text-sm border border-navy-950/15 transition">
+            닫기
+          </button>
+        </div>
+        <p id="modalFeedback" class="no-print hidden text-right text-xs font-bold text-navy-950"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 3: 초기화 확인 -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white border border-[#D6E4F0] shadow-2xl p-6 text-center">
+      <h3 class="text-lg font-bold text-navy-950 mb-2">지원서를 초기화할까요?</h3>
+      <p class="text-xs sm:text-sm text-slate-500 mb-6">작성 중인 내용과 사진, 서명이 모두 지워집니다.</p>
+      <div class="flex gap-2.5">
+        <button type="button" id="cancelResetBtn" class="flex-1 py-2.5 rounded-xl bg-[#F4F7FB] hover:bg-[#E6EEF8] border border-[#C8D9EA] text-navy-950 font-semibold text-sm transition">취소</button>
+        <button type="button" id="confirmResetBtn" class="flex-1 py-2.5 rounded-xl bg-lemon hover:bg-lemon-hover text-navy-950 font-extrabold text-sm border border-navy-950/15 transition">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 구글 Apps Script 웹앱 주소. 배포 후 받은 https://script.google.com/macros/s/.../exec 를 넣는다. 비어 있으면 PDF·메일 대체 경로로 안내한다.
+    const SUBMIT_ENDPOINT = '';
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    // ==============================
+    // 1. 증명사진 첨부 (자동 압축·리사이징)
+    // ==============================
+    const PHOTO_MAX_BYTES = 10 * 1024 * 1024;
+    const PHOTO_MAX_SIDE = 900;
+    let compressedPhotoDataUrl = '';
+    const photoDropZone = document.getElementById('photoDropZone');
+    const photoInput = document.getElementById('photoInput');
+    const photoPlaceholder = document.getElementById('photoPlaceholder');
+    const photoPreviewWrap = document.getElementById('photoPreviewWrap');
+    const photoPreviewImg = document.getElementById('photoPreviewImg');
+    const photoMeta = document.getElementById('photoMeta');
+    const photoError = document.getElementById('photoError');
+
+    function showPhotoError(msg) {
+      photoError.textContent = msg;
+      photoError.classList.remove('hidden');
+    }
+
+    function clearPhoto() {
+      compressedPhotoDataUrl = '';
+      photoInput.value = '';
+      photoPreviewImg.src = '';
+      photoMeta.textContent = '';
+      photoPreviewWrap.classList.add('hidden');
+      photoPreviewWrap.classList.remove('flex');
+      photoPlaceholder.classList.remove('hidden');
+    }
+
+    function handlePhotoFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return showPhotoError('이미지 파일만 첨부할 수 있습니다.');
+      if (file.size > PHOTO_MAX_BYTES) return showPhotoError('10MB 이하의 사진을 첨부해 주세요.');
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        compressedPhotoDataUrl = c.toDataURL('image/jpeg', 0.85);
+        photoPreviewImg.src = compressedPhotoDataUrl;
+        const kb = Math.round((compressedPhotoDataUrl.length * 3) / 4 / 1024);
+        photoMeta.textContent = `${c.width}×${c.height} · 약 ${kb}KB`;
+        photoPlaceholder.classList.add('hidden');
+        photoPreviewWrap.classList.remove('hidden');
+        photoPreviewWrap.classList.add('flex');
+        photoError.classList.add('hidden');
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        showPhotoError('사진을 읽을 수 없습니다. JPG 또는 PNG로 다시 시도해 주세요.');
+      };
+      img.src = url;
+    }
+
+    photoDropZone.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      if (!compressedPhotoDataUrl) photoInput.click();
+    });
+    photoInput.addEventListener('change', () => handlePhotoFile(photoInput.files[0]));
+    document.getElementById('changePhotoBtn').addEventListener('click', () => photoInput.click());
+    document.getElementById('removePhotoBtn').addEventListener('click', clearPhoto);
+    ['dragenter', 'dragover'].forEach((t) => photoDropZone.addEventListener(t, (e) => {
+      e.preventDefault();
+      photoDropZone.classList.add('drop-active');
+    }));
+    ['dragleave', 'drop'].forEach((t) => photoDropZone.addEventListener(t, (e) => {
+      e.preventDefault();
+      photoDropZone.classList.remove('drop-active');
+    }));
+    photoDropZone.addEventListener('drop', (e) => handlePhotoFile(e.dataTransfer.files[0]));
+
+    // ==============================
+    // 2. 가족 및 신앙 정보 (동적 행)
+    // ==============================
+    const familyRowsContainer = document.getElementById('familyRowsContainer');
+    const FAITH_OPTIONS = ['본 교회 출석', '타 교회 출석', '신앙 없음'];
+    const inputCls = 'w-full px-3 py-2.5 rounded-xl bg-[#F8FAFD] border border-[#C8D9EA] text-navy-950 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-glacier focus:ring-2 focus:ring-glacier/25 transition';
+
+    function addFamilyRow(relation = '') {
+      const row = document.createElement('div');
+      row.className = 'family-row grid grid-cols-2 sm:grid-cols-12 gap-2.5 p-3 sm:p-0 rounded-xl sm:rounded-none bg-[#F8FAFD] sm:bg-transparent border sm:border-0 border-[#E5EDF5]';
+      row.innerHTML = `
+        <input type="text" data-k="relation" placeholder="관계 (예: 부)" class="${inputCls} sm:col-span-2" />
+        <input type="text" data-k="name" placeholder="성함" class="${inputCls} sm:col-span-2" />
+        <input type="tel" data-k="phone" placeholder="010-0000-0000" class="${inputCls} col-span-2 sm:col-span-4" />
+        <select data-k="faith" class="${inputCls} sm:col-span-3">
+          ${FAITH_OPTIONS.map((o) => `<option value="${o}">${o}</option>`).join('')}
+        </select>
+        <button type="button" class="no-print sm:col-span-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-semibold transition py-2.5" aria-label="가족 행 삭제">삭제</button>
+      `;
+      row.querySelector('[data-k="relation"]').value = relation;
+      row.querySelector('button').addEventListener('click', () => {
+        if (familyRowsContainer.children.length > 1) row.remove();
+        else row.querySelectorAll('input').forEach((i) => (i.value = ''));
+      });
+      familyRowsContainer.appendChild(row);
+    }
+
+    function initDefaultFamilyRows() {
+      familyRowsContainer.innerHTML = '';
+      addFamilyRow('부');
+      addFamilyRow('모');
+    }
+
+    function getFamilyMembers() {
+      return [...familyRowsContainer.querySelectorAll('.family-row')]
+        .map((row) => {
+          const v = (k) => row.querySelector(`[data-k="${k}"]`).value.trim();
+          return { relation: v('relation'), name: v('name'), phone: v('phone'), faith: v('faith') };
+        })
+        .filter((m) => m.relation && m.name && m.phone);
+    }
+
+    document.getElementById('addFamilyRowBtn').addEventListener('click', () => addFamilyRow());
+    initDefaultFamilyRows();
+
+    // ==============================
+    // 3. 서명 패드 (마우스·터치·펜)
+    // ==============================
+    function createSignaturePad(canvas) {
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let strokes = 0;
+      const pos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
+      };
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#0F1B45';
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const p = pos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const p = pos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        strokes++;
+      });
+      const end = () => {
+        if (!drawing) return;
+        drawing = false;
+        const wrap = canvas.closest('[data-field]');
+        if (wrap) setFieldError(wrap.dataset.field, false);
+      };
+      canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('pointercancel', end);
+      return {
+        // 점 몇 개는 서명으로 치지 않는다
+        isEmpty: () => strokes < 8,
+        clear: () => { ctx.clearRect(0, 0, canvas.width, canvas.height); strokes = 0; },
+        toDataURL: () => {
+          const out = document.createElement('canvas');
+          out.width = canvas.width;
+          out.height = canvas.height;
+          const o = out.getContext('2d');
+          o.fillStyle = '#FFFFFF';
+          o.fillRect(0, 0, out.width, out.height);
+          o.drawImage(canvas, 0, 0);
+          return out.toDataURL('image/png');
+        }
+      };
+    }
+
+    const applicantPad = createSignaturePad(document.getElementById('applicantSigCanvas'));
+    const guardianPad = createSignaturePad(document.getElementById('guardianSigCanvas'));
+    document.getElementById('clearApplicantSig').addEventListener('click', () => applicantPad.clear());
+    document.getElementById('clearGuardianSig').addEventListener('click', () => guardianPad.clear());
+
+    // ==============================
+    // 4. 주일 학원일정 '있음' 상세 입력
+    // ==============================
+    const sundayAcademyDetailWrap = document.getElementById('sundayAcademyDetailWrap');
+    document.querySelectorAll('input[name="sundayAcademy"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        sundayAcademyDetailWrap.classList.toggle('hidden', r.value !== '있음' || !r.checked);
+      });
+    });
+
+    // ==============================
+    // 5. QR코드 모달 (미리보기 감지 + URL 입력 + Fallback)
+    // ==============================
+    const qrModal = document.getElementById('qrModal');
+    const qrUrlInput = document.getElementById('qrUrlInput');
+    const qrCanvasWrap = document.getElementById('qrCanvasWrap');
+    const qrSandboxWarning = document.getElementById('qrSandboxWarning');
+    const qrUrlError = document.getElementById('qrUrlError');
+    const qrActiveUrlText = document.getElementById('qrActiveUrlText');
+    let currentQrTargetUrl = '';
+
+    function isPreviewOrSandboxUrl(url) {
+      if (!url) return true;
+      const lower = url.toLowerCase();
+      return (
+        lower.startsWith('blob:') ||
+        lower.startsWith('file:') ||
+        lower.startsWith('data:') ||
+        lower.startsWith('about:') ||
+        lower.includes('googleusercontent') ||
+        lower.includes('localhost') ||
+        lower.includes('127.0.0.1') ||
+        !/^https?:\/\//i.test(url)
+      );
+    }
+
+    function renderQR(rawUrl) {
+      const url = (rawUrl || '').trim();
+      qrUrlError.classList.add('hidden');
+      qrCanvasWrap.innerHTML = '';
+
+      if (!url) {
+        qrActiveUrlText.textContent = '';
+        qrCanvasWrap.innerHTML = '<p class="text-xs text-slate-400">실제 배포 URL(https://...)을 입력해 주세요.</p>';
+        return;
+      }
+
+      if (!/^https?:\/\//i.test(url)) {
+        qrUrlError.textContent = '올바른 웹 주소(http:// 또는 https://로 시작)를 입력해 주세요.';
+        qrUrlError.classList.remove('hidden');
+        qrActiveUrlText.textContent = '';
+        qrCanvasWrap.innerHTML = '<p class="text-xs text-rose-500 font-semibold">유효하지 않은 주소입니다.</p>';
+        return;
+      }
+
+      currentQrTargetUrl = url;
+      qrActiveUrlText.textContent = url;
+
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(qrCanvasWrap, {
+            text: url,
+            width: 210,
+            height: 210,
+            colorDark: '#0F1B45',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+          return;
+        } catch (err) {
+          // 클라이언트 라이브러리 오류 시 이미지 API 폴백 사용
+        }
+      }
+
+      const fallbackImg = document.createElement('img');
+      fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(url)}`;
+      fallbackImg.alt = '지원서 QR코드';
+      fallbackImg.className = 'w-[210px] h-[210px] object-contain';
+      fallbackImg.onerror = () => {
+        qrCanvasWrap.innerHTML = '<p class="text-xs text-rose-500 font-semibold">QR코드 이미지를 불러오지 못했습니다.</p>';
+      };
+      qrCanvasWrap.appendChild(fallbackImg);
+    }
+
+    function openQrModal() {
+      const pageUrl = window.location.href;
+      const isSandbox = isPreviewOrSandboxUrl(pageUrl);
+      qrSandboxWarning.classList.toggle('hidden', !isSandbox);
+
+      if (!qrUrlInput.value.trim()) {
+        if (!isSandbox) {
+          qrUrlInput.value = pageUrl;
+          renderQR(pageUrl);
+        } else {
+          renderQR('');
+        }
+      } else {
+        renderQR(qrUrlInput.value.trim());
+      }
+
+      qrModal.classList.remove('hidden');
+      qrModal.classList.add('flex');
+    }
+
+    document.getElementById('openQrBtn').addEventListener('click', openQrModal);
+    document.getElementById('openQrInlineBtn').addEventListener('click', openQrModal);
+    document.getElementById('updateQrBtn').addEventListener('click', () => {
+      const val = qrUrlInput.value.trim();
+      if (!isPreviewOrSandboxUrl(val)) {
+        qrSandboxWarning.classList.add('hidden');
+      }
+      renderQR(val);
+    });
+    qrUrlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('updateQrBtn').click();
+      }
+    });
+    document.getElementById('closeQrBtn').addEventListener('click', () => {
+      qrModal.classList.add('hidden');
+      qrModal.classList.remove('flex');
+    });
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) {
+        qrModal.classList.add('hidden');
+        qrModal.classList.remove('flex');
+      }
+    });
+    document.getElementById('downloadQrBtn').addEventListener('click', () => {
+      const qrCanvas = qrCanvasWrap.querySelector('canvas');
+      if (qrCanvas) {
+        const link = document.createElement('a');
+        link.download = '2027_CCR_방송반_지원서_QR.png';
+        link.href = qrCanvas.toDataURL('image/png');
+        link.click();
+        return;
+      }
+      const qrImg = qrCanvasWrap.querySelector('img');
+      if (qrImg && qrImg.src) {
+        const link = document.createElement('a');
+        link.download = '2027_CCR_방송반_지원서_QR.png';
+        link.href = qrImg.src;
+        link.target = '_blank';
+        link.click();
+      } else {
+        qrUrlError.textContent = '먼저 유효한 URL을 입력해 QR코드를 생성해 주세요.';
+        qrUrlError.classList.remove('hidden');
+      }
+    });
+
+    // ==============================
+    // 6. 폼 제출 / 유효성 검사 / 요약 모달
+    // ==============================
+    const form = document.getElementById('applicationForm');
+    const resultModal = document.getElementById('resultModal');
+    const summaryContent = document.getElementById('summaryContent');
+    const modalFeedback = document.getElementById('modalFeedback');
+    const mailtoLink = document.getElementById('mailtoLink');
+    let latestPlainTextBody = '';
+
+    function setFieldError(field, show) {
+      const el = document.querySelector(`[data-field="${field}"]`);
+      if (!el) return;
+      const msg = el.querySelector('.error-msg');
+      if (msg) msg.classList.toggle('hidden', !show);
+    }
+
+    form.addEventListener('input', (e) => {
+      const wrap = e.target.closest('[data-field]');
+      if (wrap) setFieldError(wrap.dataset.field, false);
+    });
+    form.addEventListener('change', (e) => {
+      const wrap = e.target.closest('[data-field]');
+      if (wrap) setFieldError(wrap.dataset.field, false);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('.error-msg').forEach((el) => el.classList.add('hidden'));
+
+      const fd = new FormData(form);
+      const data = {
+        name: (fd.get('name') || '').trim(),
+        gender: fd.get('gender') || '',
+        phone: (fd.get('phone') || '').trim(),
+        school: (fd.get('school') || '').trim(),
+        department: (fd.get('department') || '').trim(),
+        address: (fd.get('address') || '').trim(),
+        faithCareer: (fd.get('faithCareer') || '').trim() || '-',
+        churchService: (fd.get('churchService') || '').trim() || '-',
+        familyMembers: getFamilyMembers(),
+        motivation: (fd.get('motivation') || '').trim(),
+        selfIntro: (fd.get('selfIntro') || '').trim(),
+        faithLife: (fd.get('faithLife') || '').trim() || '-',
+        vision: (fd.get('vision') || '').trim() || '-',
+        firstChoice: fd.get('firstChoice') || '',
+        secondChoice: fd.get('secondChoice') || '없음',
+        skills: (fd.get('skills') || '').trim() || '-',
+        availability: fd.get('availability') || '',
+        sundayAcademy: fd.get('sundayAcademy') || '없음',
+        sundayAcademyDetail: (fd.get('sundayAcademyDetail') || '').trim(),
+        pledgeConsent: document.getElementById('pledgeConsent').checked,
+        applicantSignName: (fd.get('applicantSignName') || '').trim(),
+        guardianAgree: document.getElementById('guardianAgree').checked,
+        guardianSignName: (fd.get('guardianSignName') || '').trim()
+      };
+
+      let firstError = null;
+      const check = (field, valid) => {
+        if (!valid) {
+          setFieldError(field, true);
+          if (!firstError) firstError = document.querySelector(`[data-field="${field}"]`);
+        }
+      };
+
+      check('name', !!data.name);
+      check('gender', !!data.gender);
+      check('phone', data.phone.length >= 8);
+      check('school', !!data.school);
+      check('department', !!data.department);
+      check('address', !!data.address);
+      check('photo', !!compressedPhotoDataUrl);
+      check('familyRows', data.familyMembers.length > 0);
+      check('motivation', !!data.motivation);
+      check('selfIntro', !!data.selfIntro);
+      check('firstChoice', !!data.firstChoice);
+      check('availability', !!data.availability);
+      check('pledgeConsent', data.pledgeConsent);
+      check('privacyConsent', document.getElementById('privacyConsent').checked);
+      check('sensitiveConsent', document.getElementById('sensitiveConsent').checked);
+      check('applicantSignature', !!data.applicantSignName && !applicantPad.isEmpty());
+      check('guardianConsent', data.guardianAgree && !!data.guardianSignName && !guardianPad.isEmpty());
+
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const sundayAcademySummary = data.sundayAcademy === '있음'
+        ? `있음${data.sundayAcademyDetail ? ` (${data.sundayAcademyDetail})` : ''}`
+        : '없음';
+
+      const familyTextLines = data.familyMembers
+        .map((m, i) => `  ${i + 1}) ${m.relation} / ${m.name} / ${m.phone} / ${m.faith}`)
+        .join('\n');
+
+      latestPlainTextBody = [
+        '[2027년 고등1,2부 방송반(Christ Culture Report) 지원서]',
+        '수신: jsw2847@naver.com',
+        '',
+        '01. 기본 인적 사항',
+        `- 이름: ${data.name} (${data.gender})`,
+        `- 연락처: ${data.phone}`,
+        `- 학교: ${data.school}`,
+        `- 현재소속(중등부): ${data.department}`,
+        `- 주소: ${data.address}`,
+        `- 신앙경력: ${data.faithCareer}`,
+        `- 교회봉사경험: ${data.churchService}`,
+        '',
+        '02. 가족 및 신앙 정보',
+        familyTextLines,
+        '',
+        '03. 지원동기 및 다짐',
+        `- 지원동기 및 다짐: ${data.motivation}`,
+        `- 자기소개: ${data.selfIntro}`,
+        `- 신앙생활: ${data.faithLife}`,
+        `- 비전(꿈): ${data.vision}`,
+        '',
+        '04. 지원분야 및 역량',
+        `- 1순위: ${data.firstChoice} / 2순위: ${data.secondChoice}`,
+        `- 관련 경험/장비: ${data.skills}`,
+        '',
+        '05. 정기 예배 및 모임 참여 가능 여부',
+        `- 참여 가능 여부: ${data.availability}`,
+        `- 주일 학원일정 유무: ${sundayAcademySummary}`,
+        '',
+        '06. 학생처 헌신 약속: 온라인 동의 완료',
+        '07. 개인정보 수집·이용 동의: 동의 / 민감정보 처리 동의: 동의',
+        `08. 본인 서명: ${data.applicantSignName} / 보호자 서명: ${data.guardianSignName} (서명 이미지 첨부)`
+      ].join('\n');
+
+      const subject = encodeURIComponent(`[2027 CCR 방송반 지원서] ${data.name} (${data.department})`);
+      const body = encodeURIComponent(latestPlainTextBody);
+      mailtoLink.href = `mailto:jsw2847@naver.com?subject=${subject}&body=${body}`;
+
+      const familyHtml = data.familyMembers
+        .map((m) => `<li>${escapeHtml(m.relation)} · ${escapeHtml(m.name)} (${escapeHtml(m.phone)}) — <span class="text-glacier-dark font-bold">${escapeHtml(m.faith)}</span></li>`)
+        .join('');
+
+      summaryContent.innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-4 items-start bg-[#F8FAFD] border border-[#D6E4F0] rounded-xl p-4">
+          <img src="${compressedPhotoDataUrl}" alt="첨부 사진" class="w-24 h-28 object-cover rounded-lg border border-glacier/50 shrink-0" />
+          <div class="space-y-1 text-xs sm:text-sm text-slate-700">
+            <p class="font-bold text-navy-950 text-base">${escapeHtml(data.name)} <span class="text-slate-500 font-normal text-sm">(${escapeHtml(data.gender)})</span></p>
+            <p><strong class="text-navy-950">소속:</strong> ${escapeHtml(data.department)} · ${escapeHtml(data.school)}</p>
+            <p><strong class="text-navy-950">연락처:</strong> ${escapeHtml(data.phone)}</p>
+            <p><strong class="text-navy-950">주소:</strong> ${escapeHtml(data.address)}</p>
+            <p><strong class="text-navy-950">신앙경력:</strong> ${escapeHtml(data.faithCareer)} / <strong class="text-navy-950">봉사경험:</strong> ${escapeHtml(data.churchService)}</p>
+            <p><strong class="text-navy-950">관심 분야:</strong> 1순위 <span class="px-1.5 py-0.5 rounded bg-lemon text-navy-950 font-bold">${escapeHtml(data.firstChoice)}</span> / 2순위 ${escapeHtml(data.secondChoice)}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-[#F8FAFD] border border-[#D6E4F0]">
+            <p class="font-bold text-navy-950 mb-1.5">02. 가족 및 신앙 정보</p>
+            <ul class="space-y-1 text-slate-700 text-xs">${familyHtml}</ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F8FAFD] border border-[#D6E4F0] space-y-1 text-slate-700">
+            <p class="font-bold text-navy-950 mb-1">05. 참여 가능 / 학원일정</p>
+            <p>참여 여부: ${escapeHtml(data.availability)}</p>
+            <p>주일 학원일정: <span class="font-semibold text-navy-950">${escapeHtml(sundayAcademySummary)}</span></p>
+            <p>06. 헌신 약속: <span class="text-emerald-600 font-bold">동의 완료</span></p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#F8FAFD] border border-[#D6E4F0] text-xs sm:text-sm space-y-2 text-slate-700">
+          <div><strong class="text-navy-950">지원동기 및 다짐:</strong> <p class="whitespace-pre-line mt-0.5 text-slate-600">${escapeHtml(data.motivation)}</p></div>
+          <div><strong class="text-navy-950">자기소개:</strong> <p class="whitespace-pre-line mt-0.5 text-slate-600">${escapeHtml(data.selfIntro)}</p></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-white border border-[#D6E4F0] text-navy-950 text-center">
+            <p class="text-xs font-semibold text-slate-500 mb-1">본인 서명 (${escapeHtml(data.applicantSignName)})</p>
+            <img src="${applicantPad.toDataURL()}" alt="본인 서명" class="h-14 mx-auto object-contain" />
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-[#D6E4F0] text-navy-950 text-center">
+            <p class="text-xs font-semibold text-slate-500 mb-1">보호자 서명 (${escapeHtml(data.guardianSignName)})</p>
+            <img src="${guardianPad.toDataURL()}" alt="보호자 서명" class="h-14 mx-auto object-contain" />
+          </div>
+        </div>
+      `;
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '제출 중…';
+      const payload = {
+        ...data,
+        sundayAcademy: sundayAcademySummary,
+        privacyConsent: true,
+        sensitiveConsent: true,
+        text: latestPlainTextBody,
+        photo: compressedPhotoDataUrl,
+        applicantSig: applicantPad.toDataURL(),
+        guardianSig: guardianPad.toDataURL()
+      };
+
+      sendApplication(payload)
+        .then((res) => showResult(true, res.id))
+        .catch((err) => showResult(false, '', err.message))
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '지원서 제출';
+        });
+    });
+
+    async function sendApplication(payload) {
+      if (!SUBMIT_ENDPOINT) throw new Error('접수 서버 주소가 아직 설정되지 않았습니다.');
+      // text/plain 으로 보내야 브라우저가 사전 확인(CORS preflight) 없이 Apps Script 로 보낸다
+      const res = await fetch(SUBMIT_ENDPOINT, { method: 'POST', body: JSON.stringify(payload) });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json || !json.ok) throw new Error((json && json.error) || `서버 응답 오류 (${res.status})`);
+      return json;
+    }
+
+    function showResult(ok, id, reason) {
+      document.getElementById('resultBadge').textContent = ok ? '접수 완료' : '접수 미완료';
+      document.getElementById('resultOk').classList.toggle('hidden', !ok);
+      document.getElementById('resultFail').classList.toggle('hidden', ok);
+      document.getElementById('receiptId').textContent = id || '';
+      document.getElementById('resultFailReason').textContent = reason ? `사유: ${reason}` : '';
+      ['savePdfBtn', 'copyMailBodyBtn', 'mailtoLink'].forEach((k) => document.getElementById(k).classList.toggle('hidden', ok));
+      modalFeedback.classList.add('hidden');
+      resultModal.classList.remove('hidden');
+      resultModal.classList.add('flex');
+    }
+
+    document.getElementById('savePdfBtn').addEventListener('click', () => {
+      closeResult();
+      setTimeout(() => window.print(), 100);
+    });
+
+    document.getElementById('copyMailBodyBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = latestPlainTextBody;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      modalFeedback.textContent = '✓ 메일 본문이 클립보드에 복사되었습니다.';
+      modalFeedback.classList.remove('hidden');
+    });
+
+    const closeResult = () => {
+      resultModal.classList.add('hidden');
+      resultModal.classList.remove('flex');
+    };
+    document.getElementById('closeResultBtn').addEventListener('click', closeResult);
+    document.getElementById('closeResultIcon').addEventListener('click', closeResult);
+
+    // ==============================
+    // 7. 초기화 모달
+    // ==============================
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      form.reset();
+      initDefaultFamilyRows();
+      sundayAcademyDetailWrap.classList.add('hidden');
+      clearPhoto();
+      applicantPad.clear();
+      guardianPad.clear();
+      document.querySelectorAll('.error-msg').forEach((el) => el.classList.add('hidden'));
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

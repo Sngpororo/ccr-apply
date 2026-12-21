@@ -1,0 +1,4 @@
+# 배포는 index.html 하나만. 접수 서버 코드·안내 문서는 올리지 않는다
+*
+!index.html
+!.gitignore
