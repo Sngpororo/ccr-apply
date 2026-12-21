@@ -1525,38 +1525,33 @@
       document.head.appendChild(baselineFix);
       try {
         window.scrollTo(0, 0);
-        let cuts = [];
+        let pages = [];
         const canvas = await html2canvas(document.querySelector('main'), {
           scale: PDF_SCALE,
           windowWidth: 1024, // 폰에서도 PC 시안 배치(2단)로 찍는다
           backgroundColor: '#F4F7FB',
           onclone: (doc) => {
             preparePdfClone(doc);
-            // 페이지를 나눌 수 있는 자리 = 각 칸(섹션) 사이의 빈틈
-            const top = doc.querySelector('main').getBoundingClientRect().top;
-            cuts = [...doc.querySelectorAll('main header, main section')]
-              .flatMap((el) => { const r = el.getBoundingClientRect(); return [r.top - top, r.bottom - top]; })
-              .map((y) => Math.round(y * PDF_SCALE));
+            pages = measurePdfPages(doc);
           }
         });
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
         const pageW = 210 - PDF_MARGIN_MM * 2;
         const pageH = 297 - PDF_MARGIN_MM * 2;
-        const pxPerPage = Math.floor(canvas.width * (pageH / pageW));
-        let start = 0;
-        while (start < canvas.height - 4) {
-          const limit = start + pxPerPage;
-          const end = limit >= canvas.height ? canvas.height
-            : Math.max(...cuts.filter((y) => y > start + 40 && y <= limit), 0) || limit;
+        pages.forEach(([start, rawEnd], i) => {
+          const end = Math.min(rawEnd, canvas.height); // 캔버스 밖을 자르면 그 부분이 검게 찍힌다
           const slice = document.createElement('canvas');
           slice.width = canvas.width;
           slice.height = end - start;
           slice.getContext('2d').drawImage(canvas, 0, start, canvas.width, slice.height, 0, 0, canvas.width, slice.height);
-          if (start > 0) pdf.addPage();
-          pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', PDF_MARGIN_MM, PDF_MARGIN_MM, pageW, pageW * (slice.height / canvas.width));
-          start = end;
-        }
+          // 폭에 맞추고, 그래도 세로가 넘치면 한 장에 들어가게 통째로 줄인다(가운데 정렬)
+          let w = pageW;
+          let h = pageW * (slice.height / canvas.width);
+          if (h > pageH) { w *= pageH / h; h = pageH; }
+          if (i > 0) pdf.addPage();
+          pdf.addImage(slice.toDataURL('image/jpeg', 0.88), 'JPEG', PDF_MARGIN_MM + (pageW - w) / 2, PDF_MARGIN_MM, w, h);
+        });
         return pdf.output('datauristring');
       } catch (err) {
         console.error('PDF 변환 실패', err);
@@ -1565,6 +1560,47 @@
         baselineFix.remove();
         window.scrollTo(0, savedY);
       }
+    }
+
+    // PDF 3장 구성. 숫자는 main 안 블록 순서: 0 머리 배너, 1~8 = 01~08 칸.
+    // 1장: 배너+01+02 / 2장: 03 / 3장: 04~08 (3장은 여백을 줄이고 그래도 넘치면 축소)
+    const PDF_PAGE_BLOCKS = [[0, 1, 2], [3], [4, 5, 6, 7, 8]];
+    const PDF_COMPACT_PAGE = 2;
+
+    // 복제본에서 3장 칸들의 여백을 줄인 뒤, 장마다 캔버스에서 잘라낼 [시작, 끝] 픽셀을 잰다
+    const PDF_COMPACT_CSS = `
+      .pdf-compact { padding: 16px 22px !important; }
+      .pdf-compact + .pdf-compact { margin-top: 8px !important; }
+      .pdf-compact > div:first-child { margin-bottom: 10px !important; padding-bottom: 8px !important; }
+      .pdf-compact [class*="space-y-"] > :not(:first-child) { margin-top: 8px !important; }
+      .pdf-compact .mt-6, .pdf-compact .mt-5 { margin-top: 10px !important; }
+      .pdf-compact .pt-5 { padding-top: 10px !important; }
+      .pdf-compact .mb-2\\.5, .pdf-compact .mb-4, .pdf-compact .mb-5 { margin-bottom: 6px !important; }
+      .pdf-compact .p-3, .pdf-compact .p-3\\.5 { padding-top: 7px !important; padding-bottom: 7px !important; }
+      .pdf-compact .py-2\\.5 { padding-top: 6px !important; padding-bottom: 6px !important; }
+      .pdf-compact .p-5 { padding: 10px 16px !important; }
+      .pdf-compact .p-4 { padding: 10px 14px !important; }
+      .pdf-compact td, .pdf-compact th { padding-top: 4px !important; padding-bottom: 4px !important; }
+      .pdf-compact p.text-\\[11px\\] { display: none !important; }
+      .pdf-compact .signature-canvas { height: 84px !important; }
+    `;
+
+    // 복제본에서 3장 칸들의 여백을 줄인 뒤, 장마다 캔버스에서 잘라낼 [시작, 끝] 픽셀을 잰다
+    function measurePdfPages(doc) {
+      const blocks = [...doc.querySelectorAll('main > header, main section')];
+      const style = doc.createElement('style');
+      style.textContent = PDF_COMPACT_CSS;
+      doc.head.appendChild(style);
+      PDF_PAGE_BLOCKS[PDF_COMPACT_PAGE].forEach((b) => blocks[b].classList.add('pdf-compact'));
+      const main = doc.querySelector('main');
+      const top = main.getBoundingClientRect().top;
+      const maxY = main.scrollHeight;
+      const pad = 12;
+      return PDF_PAGE_BLOCKS.map((ids) => {
+        const a = blocks[ids[0]].getBoundingClientRect().top - top;
+        const z = blocks[ids[ids.length - 1]].getBoundingClientRect().bottom - top;
+        return [Math.max(0, a - pad), Math.min(maxY, z + pad)].map((y) => Math.round(y * PDF_SCALE));
+      });
     }
 
     // 캡처 복제본에서 버튼을 빼고, 입력칸은 글이 잘리지 않게 줄바꿈되는 상자로 바꾼다
